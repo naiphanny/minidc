@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0D0D0F;
+  --bg-secondary: #151519;
+  --bg-card: #1C1C22;
+  --bg-elevated: #23232B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #92929D;
+  --text-muted: #666672;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+}
+
+html.light {
+  --bg-primary: #F4F5F7;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #EAECEF;
+  --text-primary: #111216;
+  --text-secondary: #5C5E6B;
+  --text-muted: #8B8E9C;
+  --border-subtle: rgba(17, 18, 22, 0.08);
+  --border-strong: rgba(17, 18, 22, 0.16);
+}
+
+.titlebar {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@layer components {
+  .nav-item {
+    @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-txt-secondary transition-all duration-150;
+  }
+
+  .nav-item:hover {
+    @apply text-txt-primary bg-bg-card;
+  }
+
+  .nav-item.active {
+    @apply text-white bg-accent shadow-sm;
+  }
+
+  .card {
+    @apply bg-bg-card border border-border-subtle rounded-xl p-5 transition-colors duration-150;
+  }
+
+  .input-field {
+    @apply w-full bg-bg-secondary border border-border-subtle rounded-lg px-3.5 py-2 text-sm text-txt-primary placeholder-txt-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all duration-150 select-text;
+  }
+
+  .input-label {
+    @apply block text-xs font-medium text-txt-secondary mb-1.5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-hover text-white shadow-sm;
+  }
+
+  .btn-success {
+    @apply btn bg-status-success hover:brightness-110 text-white shadow-sm;
+  }
+
+  .btn-danger {
+    @apply btn bg-status-error hover:brightness-110 text-white shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-elevated hover:border-border-strong border border-border-subtle text-txt-primary;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-bg-elevated text-txt-secondary hover:text-txt-primary;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideIn 0.18s ease-out;
+}
